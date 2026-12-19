@@ -17,8 +17,8 @@ const config: Config = {
   // Indicates whether the coverage information should be collected while executing the test
   collectCoverage: true,
 
- collectCoverageFrom: ['<root/src/**/*.ts>'],
- roots: ['<rootDir>src'],
+  collectCoverageFrom: ['src/**/*.ts', '!src/**/*.spec.ts'],
+  roots: ['<rootDir>/src'],
 
   // The directory where Jest should output its coverage files
   coverageDirectory: "coverage",
