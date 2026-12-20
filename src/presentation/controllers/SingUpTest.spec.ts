@@ -97,4 +97,18 @@ test('Should return 400 if an invalid email is provided', () => {
   expect(httpResponse.body).toEqual(new InvalidParamError('email'))
 })
 
+test('rejects an empty request without throwing', () => {
+  const { sut } = makeSut()
+  expect(sut.handle({})).toEqual({ statusCode: 400, body: new MissingParamError('name') })
+})
 
+test('rejects mismatched passwords even with a valid email', () => {
+  const { sut, emailValidatorStub } = makeSut()
+  jest.spyOn(emailValidatorStub, 'isValid').mockReturnValue(true)
+  const body = { name: 'Ana', email: 'ana@example.com', password: 'pass', passwordConfirmation: 'other' }
+  expect(sut.handle({ body })).toEqual({
+    statusCode: 400,
+    body: new InvalidParamError('passwordConfirmation')
+  })
+  expect(sut.handle({ body: { ...body, passwordConfirmation: body.password } }).statusCode).toBe(200)
+})
