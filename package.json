@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "jest --passWithNoTests --watch",
+    "test:ci": "jest --ci --runInBand",
     "test:staged": "jest --passWithNoTests"
   },
   "keywords": [],
